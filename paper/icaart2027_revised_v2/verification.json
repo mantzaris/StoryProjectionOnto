@@ -1,5 +1,49 @@
 {
-  "v1_files_unchanged": 83,
+  "v1_files_unchanged": 41,
+  "v1_ephemeral_files_excluded": [
+    "paper/icaart2027_revised/__pycache__/replay_results.cpython-312.pyc",
+    "paper/icaart2027_revised/build/submitted_flat.tex",
+    "paper/icaart2027_revised/build/revised-pass2.log",
+    "paper/icaart2027_revised/build/diff-pass2.log",
+    "paper/icaart2027_revised/build/ICAART2027_revised.pdf",
+    "paper/icaart2027_revised/build/ICAART2027_revised.log",
+    "paper/icaart2027_revised/build/figure-proof-frames.pdf",
+    "paper/icaart2027_revised/build/ICAART2027_diff.out",
+    "paper/icaart2027_revised/build/diff-pass1.log",
+    "paper/icaart2027_revised/build/revised-pass3.log",
+    "paper/icaart2027_revised/build/baseline-pass1.log",
+    "paper/icaart2027_revised/build/revised-pass1.log",
+    "paper/icaart2027_revised/build/ICAART2027_diff.log",
+    "paper/icaart2027_revised/build/latexdiff.log",
+    "paper/icaart2027_revised/build/baseline-bibtex.log",
+    "paper/icaart2027_revised/build/ICAART2027_revised.aux",
+    "paper/icaart2027_revised/build/revised_flat.tex",
+    "paper/icaart2027_revised/build/ICAART2027_revised.out",
+    "paper/icaart2027_revised/build/ICAART2027_revised.bbl",
+    "paper/icaart2027_revised/build/ICAART2027_diff.aux",
+    "paper/icaart2027_revised/build/bibtex.log",
+    "paper/icaart2027_revised/build/ICAART2027_revised.blg",
+    "paper/icaart2027_revised/build/ICAART2027_diff.pdf",
+    "paper/icaart2027_revised/build/baseline/ICAART2027_submission.log",
+    "paper/icaart2027_revised/build/baseline/apalike.sty",
+    "paper/icaart2027_revised/build/baseline/references.bib",
+    "paper/icaart2027_revised/build/baseline/ICAART2027_submission.blg",
+    "paper/icaart2027_revised/build/baseline/ICAART2027_submission.bbl",
+    "paper/icaart2027_revised/build/baseline/ICAART2027_submission.aux",
+    "paper/icaart2027_revised/build/baseline/apalike.bst",
+    "paper/icaart2027_revised/build/baseline/article.cls",
+    "paper/icaart2027_revised/build/baseline/SCITEPRESS.sty",
+    "paper/icaart2027_revised/build/baseline/ICAART2027_submission.out",
+    "paper/icaart2027_revised/build/baseline/ICAART2027_submission.pdf",
+    "paper/icaart2027_revised/build/baseline/ICAART2027_submission.tex",
+    "paper/icaart2027_revised/build/baseline/figure_blocks.tex",
+    "paper/icaart2027_revised/build/baseline/generated/numbers.tex",
+    "paper/icaart2027_revised/build/baseline/tables/prose.tex",
+    "paper/icaart2027_revised/build/baseline/tables/compact.tex",
+    "paper/icaart2027_revised/build/baseline/figures/fable.pdf",
+    "paper/icaart2027_revised/build/baseline/figures/alice.pdf",
+    "paper/icaart2027_revised/build/baseline/figures/orchard_network.pdf"
+  ],
   "baseline_files_unchanged": 92,
   "title_unchanged": true,
   "abstract_unchanged": true,
@@ -16,7 +60,7 @@
   "figure_1_displayed_source_sentences": 10,
   "revised_pdf": {
     "pages": 8,
-    "sha256": "799012bea0267b2d7e96130bfc42de51b0683b428a0600407027bb518fe1c9bb",
+    "sha256": "054780ed18665a5751645bf9aea1a2b326f05f90744d4cc831c205a33f8012e2",
     "all_fonts_embedded": true,
     "page_bounds_points": [
       [
@@ -65,7 +109,7 @@
         73.701,
         95.703534,
         521.616902,
-        723.059742
+        709.316742
       ]
     ],
     "figure_captions": [
@@ -88,7 +132,7 @@
   },
   "diff_pdf": {
     "pages": 11,
-    "sha256": "75ca3d3ffdde749f417e76ec3c8ebfccd15ee0c600fbd351a82d8fe15b0d3599",
+    "sha256": "59bfe6791ed90597307f5190f6e2bca07fca2f59d0321d3d0dbc3c4bebff93ef",
     "all_fonts_embedded": true,
     "page_bounds_points": [
       [
@@ -100,38 +144,38 @@
       [
         73.701,
         97.885357,
-        523.189804,
-        723.273922
+        523.190402,
+        718.995922
       ],
       [
         73.701,
         95.457361,
-        523.190402,
-        718.27616
+        523.189073,
+        717.837922
       ],
       [
         73.701,
-        97.884357,
+        97.885357,
         523.189939,
-        725.30816
+        721.880922
       ],
       [
         73.701,
         97.721862,
         523.190402,
-        723.274922
+        726.70216
       ],
       [
         73.701,
         97.885357,
         523.190402,
-        723.273922
+        723.274922
       ],
       [
         73.701,
         96.5832,
-        523.189073,
-        725.25516
+        523.189207,
+        721.827922
       ],
       [
         73.701,
@@ -143,7 +187,7 @@
         73.701,
         95.703534,
         523.190402,
-        716.290742
+        723.059742
       ],
       [
         40.0,
@@ -161,7 +205,7 @@
     "figure_captions": []
   },
   "source_zip": {
-    "sha256": "91bd3495c251f310fe6b1b56914bf3a55a95bafa91570f315620f9fecf847a68",
+    "sha256": "be2616629e4d57b4e6221464132e990a55e2279430ef9d267265bd9664c591b4",
     "isolated_compile_text_identical": true,
     "files": [
       "ICAART2027_revised_v2.tex",
@@ -200,10 +244,10 @@
     "time2017"
   ],
   "source_sha256": {
-    "ICAART2027_revised_v2.tex": "905579ab87e9b64deec4e350648442d0159ae8e30218f37f8220715b75692365",
+    "ICAART2027_revised_v2.tex": "05bc2f3e4086924a57b9fba4c8136dbce5149f106c3adc57164a67b454399291",
     "references.bib": "2e0386868781c350d22a293199490c5e75e02937dedf62b257f6c7ad3376af89",
     "figure_blocks.tex": "081b826e4feefd1c43d71b3de3a044d9dcb32c4f6d270654954127a247bf65d7",
-    "build.sh": "fa3d3daf7a3836a33a10e1cd6e1a73dff6f205dcea0c2f4baf7ae31fcfb93cf1",
+    "build.sh": "34bbe6b3f450bf0e5fc9e87b73a851dec713004b9a189455499f1e14ed1ce97f",
     "article.cls": "23e48b9a27539b6589503b6b5c5ff1451b58edfb245a0fa4c5847bb94392d32c",
     "SCITEPRESS.sty": "d4a8482e5b2772a279b881012bedd813023f3c614287e02d5c648497ade3bf14",
     "apalike.sty": "183bdccc3608e9db948dbd1cdffec3e2a476650dad223c7a3294325371fc0339",

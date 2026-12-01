@@ -62,11 +62,11 @@
     "v2": {
       "main_tex": {
         "original_tokens": 2449,
-        "revision_tokens": 2661,
-        "added": 734,
-        "deleted": 522,
-        "unchanged": 1927,
-        "total_edits": 1256
+        "revision_tokens": 2660,
+        "added": 738,
+        "deleted": 527,
+        "unchanged": 1922,
+        "total_edits": 1265
       },
       "figure_definitions": {
         "original_tokens": 293,
@@ -102,17 +102,17 @@
       },
       "aggregate": {
         "original_tokens": 3976,
-        "revision_tokens": 4103,
-        "added": 956,
-        "deleted": 829,
-        "unchanged": 3147,
-        "total_edits": 1785
+        "revision_tokens": 4102,
+        "added": 960,
+        "deleted": 834,
+        "unchanged": 3142,
+        "total_edits": 1794
       }
     }
   },
   "reduction_v2_vs_v1_percent": {
-    "main_tex": 39.55726660250241,
-    "aggregate": 31.372549019607842
+    "main_tex": 39.12415784408085,
+    "aggregate": 31.02652825836217
   },
   "unchanged_fields": {
     "v1": {
@@ -164,7 +164,7 @@
   "input_sha256": {
     "paper/icaart2027/ICAART2027_submission.tex": "f94f11a16fff49c8ca5b972aee82250caa95271ce4937b6adb9b0cc5ac91edbc",
     "paper/icaart2027_revised/ICAART2027_revised.tex": "4f7f54b1246699182bcd6dcd7a5f2d0670db3c528ff1623950d8d742d6d62b8a",
-    "paper/icaart2027_revised_v2/ICAART2027_revised_v2.tex": "905579ab87e9b64deec4e350648442d0159ae8e30218f37f8220715b75692365",
+    "paper/icaart2027_revised_v2/ICAART2027_revised_v2.tex": "05bc2f3e4086924a57b9fba4c8136dbce5149f106c3adc57164a67b454399291",
     "paper/icaart2027/figure_blocks.tex": "9e61bfaff35c2b4514123995ee331d5b92fe4b7a0e17776d2390ceb33068616a",
     "paper/icaart2027_revised/figure_blocks.tex": "047fea6f0bae89583f0cd3babed8234b5a62daf939310a649119e410eb4ce01c",
     "paper/icaart2027_revised_v2/figure_blocks.tex": "081b826e4feefd1c43d71b3de3a044d9dcb32c4f6d270654954127a247bf65d7",

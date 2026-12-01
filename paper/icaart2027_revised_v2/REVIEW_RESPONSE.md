@@ -1,6 +1,6 @@
 # Response to reviews — revision v2
 
-This attempt starts from the submitted manuscript and makes local clarifications wherever possible. The title, abstract, original model outputs and A/B scores are unchanged. The same follow-up filter comparison and expanded Figure 1 used in v1 are retained. The separate AI-use section remains in its original position. Edit counts and the comparison method are in [COMPARISON.md](COMPARISON.md).
+This attempt starts from the submitted manuscript and makes local clarifications wherever possible. The title, abstract, original model outputs and A/B scores are unchanged. The same follow-up filter comparison and expanded Figure 1 used in v1 are retained. The AI disclosure remains in its original position, under Acknowledgements for the camera-ready version. Edit counts and the comparison method are in [COMPARISON.md](COMPARISON.md).
 
 ## Reviewer 1
 
@@ -11,7 +11,7 @@ This attempt starts from the submitted manuscript and makes local clarifications
 
 ## Reviewer 2
 
-- **Evaluation origin, assessor and timing:** Section 4.1 states that Codex prepared study-specific reference answers before generation, rather than using a published gold standard. Alternatives and matching rules were fixed beforehand and shared by both approaches. Codex assessed outputs after generation against the source text using a previously fixed rubric. The absence of independent human validation is explicit. Section 8 correctly identifies Qwen as generating the experimental relationship records and discloses the other AI assistance.
+- **Evaluation origin, assessor and timing:** Section 4.1 states that Codex prepared study-specific reference answers before generation, rather than using a published gold standard. Alternatives and matching rules were fixed beforehand and shared by both approaches. Codex assessed outputs after generation against the source text using a previously fixed rubric. The absence of independent human validation is explicit. The acknowledgements correctly identify Qwen as generating the experimental relationship records and discloses the other AI assistance.
 - **How good and bad answers were distinguished:** Section 4.2 explains the order of parsing, strict matching and separate meaning assessments. It identifies the four meaning labels and distinguishes agreement with the listed answers from correctness. It states that those judgments do not alter strict scores. The complete reference answers, rubric and per-record assessments are available through the README's evidence paths.
 - **ATOM and TextRunner:** Section 2 adds the requested ATOM paper and its observation/validity-time distinction. TextRunner, ReVerb and OLLIE are historical context, not tested baselines. The experiment compares question timing; no performance advantage over those systems is claimed.
 - **Speech acts:** Section 3.1 explains that representing a speech or mental act does not establish its content, fulfillment of a promise or a resulting legal/social state.

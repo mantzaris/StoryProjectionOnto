@@ -71,7 +71,13 @@ def pdf_checks(path, main):
 
 def main():
     v1_baseline = json.loads((HERE / "v1_hashes.json").read_text())
+    v1_ephemeral = []
     for name, digest in v1_baseline.items():
+        # Temporary compiler files and bytecode are not preserved deliverables.
+        # They can be absent in a fresh checkout or change between Python versions.
+        if {"build", "__pycache__"}.intersection(Path(name).parts):
+            v1_ephemeral.append(name)
+            continue
         assert sha(ROOT / name) == digest, "First revision changed: " + name
     baseline = json.loads((HERE / "baseline_hashes.json").read_text())
     for name, digest in baseline.items():
@@ -148,7 +154,9 @@ def main():
         command("sh", "build.sh", cwd=tmp)
         extracted = Path(tmp) / "ICAART2027_revised_v2.pdf"
         assert command("pdftotext", "-layout", str(extracted), "-") == command("pdftotext", "-layout", str(HERE / extracted.name), "-")
-    report = {"v1_files_unchanged": len(v1_baseline), "baseline_files_unchanged": len(baseline), "title_unchanged": True, "abstract_unchanged": True,
+    report = {"v1_files_unchanged": len(v1_baseline) - len(v1_ephemeral),
+              "v1_ephemeral_files_excluded": v1_ephemeral,
+              "baseline_files_unchanged": len(baseline), "title_unchanged": True, "abstract_unchanged": True,
               "author": "Alexander V. Mantzaris", "author_block_verified": True,
               "figure_display_width_fraction": 0.95,
               "original_result_cells_unchanged": True, "original_calls_replayed": replay["original_calls_replayed"],

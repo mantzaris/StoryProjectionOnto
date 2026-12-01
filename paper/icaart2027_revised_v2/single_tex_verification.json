@@ -1,0 +1,21 @@
+{
+  "archive": "ICAART2027_revised_v2_single_tex_source.zip",
+  "archive_sha256": "cf85e1eabda61e5d72581bfae4c248b5aca5ba16cc46544c3373d0d366aeb23d",
+  "files": [
+    "ICAART2027_revised_v2.tex",
+    "build.sh",
+    "README.txt",
+    "article.cls",
+    "SCITEPRESS.sty",
+    "apalike.sty",
+    "figures/orchard_network.pdf",
+    "figures/fable.pdf",
+    "figures/alice.pdf"
+  ],
+  "tex_file_count": 1,
+  "source_pdf_sha256": "054780ed18665a5751645bf9aea1a2b326f05f90744d4cc831c205a33f8012e2",
+  "pages": 8,
+  "isolated_compile_passed": true,
+  "extracted_text_identical": true,
+  "all_eight_rendered_pages_identical_at_72_dpi": true
+}

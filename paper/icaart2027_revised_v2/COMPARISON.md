@@ -4,14 +4,14 @@ Both columns compare their revision directly against the original submission, no
 
 | Source | v1 removed | v1 added | v1 total edits | v2 removed | v2 added | v2 total edits |
 |---|---:|---:|---:|---:|---:|---:|
-| Main manuscript source | 900 | 1178 | 2078 | 522 | 734 | 1256 |
+| Main manuscript source | 900 | 1178 | 2078 | 527 | 738 | 1265 |
 | Figure captions and definitions | 239 | 29 | 268 | 242 | 32 | 274 |
 | Synthetic results table | 26 | 38 | 64 | 26 | 38 | 64 |
 | Prose results table | 39 | 7 | 46 | 39 | 7 | 46 |
 | Bibliography source | 0 | 145 | 145 | 0 | 145 | 145 |
-| **Total of these sources** | 1204 | 1397 | 2601 | 829 | 956 | 1785 |
+| **Total of these sources** | 1204 | 1397 | 2601 | 834 | 960 | 1794 |
 
-By this measure, v2 has **39.6% fewer main-manuscript source-token edits** and **31.4% fewer edits across all five source components** than v1. A negative percentage would mean more edits. These counts measure additions plus deletions, not manuscript length.
+By this measure, v2 has **39.1% fewer main-manuscript source-token edits** and **31.0% fewer edits across all five source components** than v1. A negative percentage would mean more edits. These counts measure additions plus deletions, not manuscript length.
 
 ## Method and limits
 

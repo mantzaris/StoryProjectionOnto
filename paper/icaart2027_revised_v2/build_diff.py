@@ -112,7 +112,7 @@ def main():
     assert marker in source
     source = source.replace(marker, marker + "\n" + r"\noindent{\small\textcolor{blue}{Blue underlined text is added.} \textcolor{red}{Red struck text is removed.} Title and abstract are unchanged. Figures are reduced here to fit deleted captions; full-size Figure 1 before/after pages follow.}\par\medskip", 1)
     (HERE / "ICAART2027_diff_v2.tex").write_text(source)
-    for i in range(2):
+    for i in range(4):
         run(["pdflatex", "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error", "-output-directory=build", "ICAART2027_diff_v2.tex"], log=f"diff-pass{i+1}.log")
     writer = PdfWriter()
     writer.addpages(PdfReader(str(BUILD / "ICAART2027_diff_v2.pdf")).pages)
