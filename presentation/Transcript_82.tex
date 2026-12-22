@@ -1,0 +1,280 @@
+% Personal speaking copy. Build the Beamer PDF first using sh build.sh.
+% Edit the \ReadAloud paragraph on each page for the spoken script.
+% The other four cues and the bold key sentence are private reminders.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{sourcesanspro}
+\usepackage[protrusion=false]{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[a4paper,left=20mm,right=20mm,top=10mm,bottom=11mm]{geometry}
+\usepackage[hidelinks,pdfdisplaydoctitle,bookmarksopen]{hyperref}
+\hypersetup{
+  pdftitle={ICAART 2027, Paper 82 | Presenter transcript},
+  pdfauthor={Alexander V. Mantzaris},
+  pdfsubject={Contextual Ontology Extraction and Inspection of Temporal Narrative Networks}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{0pt}
+\setlength{\fboxrule}{.45pt}
+\definecolor{Ink}{HTML}{18191A}
+\definecolor{Note}{HTML}{35373A}
+\definecolor{Gold}{HTML}{FFC904}
+\definecolor{Ochre}{HTML}{735600}
+\definecolor{Paper}{HTML}{FFFAE8}
+\definecolor{Edge}{HTML}{D6D6D2}
+\newlength{\LabelWidth}
+\setlength{\LabelWidth}{87pt}
+\newcommand{\TotalSlides}{21}
+\newcommand{\Size}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\Heading}[1]{{\Size{11.5}{13.5}\bfseries\color{Ink}#1}}
+\newcommand{\Cue}[2]{%
+  \noindent\hbox to \linewidth{%
+    \parbox[t]{\LabelWidth}{\Heading{#1}}%
+    \parbox[t]{\dimexpr\linewidth-\LabelWidth\relax}{%
+      \raggedright\color{Note}\Size{11.8}{14.2}#2\strut\par}}\par}
+% The slide number controls the header, bookmark and imported page together.
+% Arguments: number, title, duration in seconds, start time, finish time.
+\newenvironment{Slide}[5]{%
+  \clearpage
+  \ifnum\value{page}=#1\relax\else\PackageError{Transcript}{Wrong page for slide #1}{}\fi
+  \def\StartAt{#4}\def\EndAt{#5}%
+  \nointerlineskip\vbox to \dimexpr\textheight-10pt\relax\bgroup
+  \pdfbookmark[1]{#1. #2}{slide-#1}%
+  \raggedright\color{Ink}%
+  {\Size{11.4}{13.5}\bfseries
+    ICAART 2027\quad{\color{Ochre}Paper 82}\hfill
+    Slide #1 of \TotalSlides\hfill #3 seconds\par}%
+  \vskip 5pt{\color{Gold}\hrule height 1.9pt}\vskip 6pt
+  {\ifnum#1=1 \Size{17}{18.5}\rightskip=150pt plus 1fil\relax\else \Size{19}{21}\fi
+    \bfseries #2\strut\par}%
+  \vskip 7pt\nointerlineskip
+  \hbox{\fcolorbox{Edge}{white}{%
+    \includegraphics[page=#1,width=\dimexpr\linewidth-2\fboxrule\relax]{Mantzaris_82.pdf}}}%
+  \vskip 10pt\nointerlineskip
+}{%
+  \egroup
+}
+\newcommand{\KeyMessage}[1]{%
+  {\bfseries\Size{14.6}{17}#1\strut\par}%
+  \vskip 7pt plus .25fil\nointerlineskip}
+\newcommand{\PointOut}[1]{%
+  \Cue{Point out}{#1}%
+  \vskip 10pt plus .45fil\nointerlineskip}
+\newcommand{\ReadAloud}[1]{%
+  \hbox{\colorbox{Paper}{%
+    \hbox{%
+      {\color{Gold}\vrule width 3.6pt}%
+      \kern 12pt
+      \vbox{\hsize=\dimexpr\linewidth-27.6pt\relax
+        \vskip 11pt
+        \hbox to \hsize{\Size{11.2}{13.5}\bfseries\color{Ochre}READ ALOUD%
+          \hfill\StartAt\enspace--\enspace\EndAt}%
+        \vskip 8pt\nointerlineskip
+        {\raggedright\Size{15.1}{18.8}\color{black}#1\strut\par}%
+        \vskip 11pt}%
+      \kern 12pt}}}%
+  \vskip 11pt plus .6fil\nointerlineskip}
+\newcommand{\WhyItMatters}[1]{%
+  \Cue{Why it matters}{#1}%
+  \vskip 8pt plus .4fil\nointerlineskip}
+\newcommand{\Observation}[1]{%
+  \Cue{Observation}{#1}%
+  \vskip 10pt plus 1fil\nointerlineskip}
+\newcommand{\ClosingCue}[2]{%
+  {\color{Gold}\hrule height 1.1pt}\vskip 7pt\nointerlineskip
+  \Cue{#1}{#2}}
+\begin{document}
+
+\begin{Slide}{1}{Contextual Ontology Extraction and Inspection of Temporal Narrative Networks}{12}{0:00}{0:12}
+\KeyMessage{A reader’s question can change which relationships a model extracts.}
+\PointOut{Use the two lines beneath the title to introduce the disagreement between a character and the narrator.}
+\ReadAloud{I’m Alexander V. Mantzaris from the University of Central Florida. I’ll show how the timing of a reader’s question can change the network we extract from a story.}
+\WhyItMatters{Readers need to trace a relationship back to the passage that supports it. That need motivates the comparison.}
+\Observation{The contribution is a workflow for inspecting model output. The same model generates both sets of records.}
+\ClosingCue{Transition}{Start with one object and two accounts of its location.}
+\end{Slide}
+
+\begin{Slide}{2}{Where is the Ivory Vase?}{16}{0:12}{0:28}
+\KeyMessage{The right location depends on whose account the reader wants.}
+\PointOut{Point first to Jun in S11 and then to “In reality” in S12. Both sentences describe the same vase.}
+\ReadAloud{Suppose I ask where Jun thinks the vase is. Hill Court is the right answer. If I ask where the narrator places it, the answer changes to Elm Dock. I need both accounts, with their sources intact.}
+\WhyItMatters{An unqualified list of places loses the distinction that answers the question. Attribution preserves it.}
+\Observation{Orchard is an invented story. S12 gives no reason to assume that Jun knows the vase is in Elm Dock.}
+\ClosingCue{Transition}{Whose account matters, and so does the time it describes.}
+\end{Slide}
+
+\begin{Slide}{3}{When does a relationship hold?}{17}{0:28}{0:45}
+\KeyMessage{An overlapping record keeps its full interval.}
+\PointOut{Follow the Day 3 column through both rows. Then trace the source row back to day 2 and across to day 4.}
+\ReadAloud{Time raises a similar problem. Nara carries the map on days two, three and four. Asking about day three selects that record. If I cut the interval to a single day, I lose part of what the source tells me.}
+\WhyItMatters{Time qualifies the relationship itself. The question determines which records to keep, while the source determines their duration.}
+\Observation{Nara’s example illustrates the format. \textbf{[2, 5)} includes day 2 and excludes day~5. A single observation cannot establish that interval.}
+\ClosingCue{Transition}{Time and attribution both have precedents in earlier work.}
+\end{Slide}
+
+\begin{Slide}{4}{What earlier systems capture}{21}{0:45}{1:06}
+\KeyMessage{Earlier work offers ways to represent time, attribution and evidence.}
+\PointOut{Connect OWL-Time to the map and GRaSP to Jun. Use TextRunner and RelVis to frame extraction and inspection.}
+\ReadAloud{TextRunner shows how to extract relationships for later queries. OWL-Time gives us a vocabulary for intervals, and GRaSP links statements to the people expressing them. RelVis helps analysts compare extractions and inspect errors against the text. I bring these ideas together to ask when the model should see the question.}
+\WhyItMatters{These projects address different parts of the problem. Their roles explain the design choices in this study.}
+\Observation{RelVis distinguishes extraction errors from valid relationships missing in a reference. The present study does not benchmark these systems.}
+\ClosingCue{Transition}{The comparison turns on when the reader’s question enters the process.}
+\end{Slide}
+
+\begin{Slide}{5}{Does question timing matter?}{17}{1:06}{1:23}
+\KeyMessage{A missing fact may reflect an extraction error or a filtering decision.}
+\PointOut{Pair the first question with the model output and the second with the filter. The linked view leads back to the cited sentence.}
+\ReadAloud{If an answer leaves out a location, I want to know where it disappeared. Did the model ever produce it? Did a rule discard it? I can check the original output and trace each surviving edge to the text.}
+\WhyItMatters{Comparing the records before and after selection separates two possible causes of a poor answer.}
+\Observation{Linked selection follows Heer and Shneiderman. A citation helps locate evidence, but the reader still has to check what it supports.}
+\ClosingCue{Transition}{To trace a decision, we need to know what each edge records.}
+\end{Slide}
+
+\begin{Slide}{6}{An edge with eight fields}{23}{1:23}{1:46}
+\KeyMessage{Each edge carries evidence, time bounds and a point of view.}
+\PointOut{Read down the Orchard column. The first row gives the edge, S11 identifies the evidence, and the last row identifies the believer.}
+\ReadAloud{By ontology, I mean the vocabulary and relationships of this particular story. Here the edge runs from the vase to Hill Court. Sentence eleven is the evidence. It gives us no dates, so both time bounds stay unspecified. The last two fields tell us whose belief this is.}
+\WhyItMatters{The eight fields let both methods express the same kind of answer. We can compare the relationship and its qualifications separately.}
+\Observation{A null time bound means the date is unspecified. It gives no basis for assuming that a relationship lasts forever.}
+\ClosingCue{Transition}{Method A builds these records before it sees any questions.}
+\end{Slide}
+
+\begin{Slide}{7}{A selects from a fixed graph}{18}{1:46}{2:04}
+\KeyMessage{A reuses one extraction, so its first omissions persist.}
+\PointOut{Follow the possession and location rules separately. A dated location needs an explicit interval that overlaps the query.}
+\ReadAloud{I call method A pre-extraction. I ask for all explicit relationships once, then freeze the graph. Fixed rules select different edges for different questions. That saves model calls, but if the graph left out a location, no rule can recover it.}
+\WhyItMatters{The graph stays fixed across questions. Any difference between the full extraction and a selected answer comes from the rules.}
+\Observation{The CPU filters never consult reference answers. For prose they use passage-specific verbs such as “catch” and “gnaw.”}
+\ClosingCue{Transition}{Method B gives the model the question while it reads the story.}
+\end{Slide}
+
+\begin{Slide}{8}{B uses contextual extraction}{21}{2:04}{2:25}
+\KeyMessage{B extracts anew for each question, while B+f reuses B’s answers.}
+\PointOut{Read down the calls column for one text with three questions. A needs \textbf{1} call, B needs \textbf{3}, and B+f adds \textbf{0}.}
+\ReadAloud{Method B is contextual extraction. I send the full text with each question, so three questions cost three calls instead of one. B never sees A’s graph. Then I apply A’s rules to B’s saved answers. I call this B~plus~f.}
+\WhyItMatters{Reusing B’s output isolates what the filter changes without introducing another model sample.}
+\Observation{The follow-up covers \textbf{15} contextual cases, including one failed response. It adds no model calls or new judgments about meaning.}
+\ClosingCue{Transition}{The number of questions explains the call totals in the experiment.}
+\end{Slide}
+
+\begin{Slide}{9}{Six texts and 21 model calls}{27}{2:25}{2:52}
+\KeyMessage{Six short texts support a descriptive comparison of the two methods.}
+\PointOut{Read across the two rows. Each text gets one broad call plus one call per question, giving \textbf{12} synthetic and \textbf{9} prose calls.}
+\ReadAloud{I used three invented stories and three published passages. Counting one broad extraction per text, we get twelve calls for the stories and nine for prose. Qwen generated the records. Codex prepared reference answers and alternatives in advance, then assessed meaning against the text using a predefined rubric. Neither step had independent~human~review.}
+\WhyItMatters{The invented stories test possession, location and belief. The prose passages add actions, dialogue and thoughts.}
+\Observation{Harbor and Orchard informed development. Museum varied the order and relationships. Each request ran once with one model and one seed.}
+\ClosingCue{Transition}{Orchard lets us inspect the records behind the scores.}
+\end{Slide}
+
+\begin{Slide}{10}{Orchard's five selected records}{18}{2:52}{3:10}
+\KeyMessage{A keeps five possession records and both carrying intervals.}
+\PointOut{Start in the lower graph. Follow Jun to Copper Book at S3 and Vera to Ivory Vase at S4. Compare their dates with the upper graph.}
+\ReadAloud{Look at the lower Orchard network. Jun carries the Copper Book, even though Vera owns it. The question asks about both relationships, so both survive. Of the fourteen original records, five remain, and the two carrying intervals keep their original dates.}
+\WhyItMatters{Selection changes which edges are visible while preserving their details. The lower graph connects \textbf{6 nodes} with \textbf{5 edges}.}
+\Observation{Jun carries the book over \textbf{[9, 17)} and Vera carries the vase over \textbf{[10, 16)}. B’s possession answer included seven extra locations.}
+\ClosingCue{Transition}{Return to the upper graph to find the two accounts of the vase.}
+\end{Slide}
+
+\begin{Slide}{11}{Whose belief is it?}{18}{3:10}{3:28}
+\KeyMessage{Jun’s name qualifies the Hill Court edge without adding a new link.}
+\PointOut{Find Ivory Vase near the bottom of the upper graph. Trace the dashed arrow right to Hill Court and the solid arrow left to Elm Dock.}
+\ReadAloud{Follow the arrows leaving the Ivory Vase. The dashed arrow to Hill Court carries Jun’s name. That tells me whose belief I’m seeing. The solid arrow to Elm Dock has no such label because the narrator supplies that location.}
+\WhyItMatters{The opening question now has a visible answer. The holder and attitude distinguish two claims about the same object.}
+\Observation{S11 records Jun and “believes.” S12 leaves both fields null. Jun’s label refers to the same person as the Jun node.}
+\ClosingCue{Transition}{The other stories test whether A preserves attribution as well as it does here.}
+\end{Slide}
+
+\begin{Slide}{12}{Fixed selection on three stories}{24}{3:28}{3:52}
+\KeyMessage{A matched every possession and dated location target without extras.}
+\PointOut{Read across the gold Orchard location row. All \textbf{4} predictions match all \textbf{4} targets. Compare the three belief/reality rows in the F1 column.}
+\ReadAloud{Precision asks what fraction of predictions match. Recall asks what fraction of targets we found. F1 balances the two. In the highlighted row, all four locations match, so each score is one. Only Orchard gets any belief matches. In Harbor and Museum, whole sentences in the object field disrupt selection.}
+\WhyItMatters{A gives us a baseline for comparing B. The same four Orchard locations count as targets for both methods.}
+\Observation{All \textbf{12} synthetic responses parsed. Strict matches pair predictions and targets one to one. Extra predictions reduce precision.}
+\ClosingCue{Transition}{Keep the highlighted row in view as the method changes.}
+\end{Slide}
+
+\begin{Slide}{13}{What filtering changes for B}{29}{3:52}{4:21}
+\KeyMessage{Filtering raised Orchard location precision but left recall unchanged.}
+\PointOut{Follow the gold row from B to B+f. F1 rises from \textbf{0.667} to \textbf{0.857} as precision goes from \textbf{0.600} to \textbf{1.000}. Recall stays at \textbf{0.750}.}
+\ReadAloud{For Orchard locations, three of B’s five predictions matched. Filtering removed both extras, so precision reached one. We still had only three of four targets. F1 rose from about point six seven to point eight six, while recall stayed at three quarters. For beliefs, the rules discarded needed locations, and all three filtered F1 scores fell to zero.}
+\WhyItMatters{Filtering removes extras but cannot supply the fourth location. Sentence-valued beliefs still fail strict matching.}
+\Observation{B returned extras on every synthetic question. After filtering, possession F1 reached \textbf{1.000} in all three stories.}
+\ClosingCue{Transition}{Published prose tests whether the methods preserve a sequence of actions.}
+\end{Slide}
+
+\begin{Slide}{14}{The Lion and the Mouse}{19}{4:21}{4:40}
+\KeyMessage{Only A captures the Lion catching and releasing the Mouse.}
+\PointOut{Start with S5 at the bottom of both columns. Move to “caught” and “let go” on the left, where the Lion acts on the Mouse.}
+\ReadAloud{The Lion catches the Mouse and lets him go. Later, the Mouse gnaws through the rope and frees the Lion. Both methods recover that rescue. Only A preserves the earlier encounter. It covers six of eight action targets, compared with four for B.}
+\WhyItMatters{The roles reverse across the story. Missing the first encounter leaves B with a less complete account of the action.}
+\Observation{Action coverage is \textbf{6/8} for A and \textbf{4/8} for B. Strict F1 also favors A, \textbf{0.625} versus \textbf{0.308}. Scoring includes all predictions.}
+\ClosingCue{Transition}{Even A’s fuller account loses a condition in the Mouse’s plea.}
+\end{Slide}
+
+\begin{Slide}{15}{What does \emph{spare} leave out?}{18}{4:40}{4:58}
+\KeyMessage{A turns a conditional plea into a simple action.}
+\PointOut{Point to “If” in S2, then the tilde beside “spare” on the left. The second tilde marks “running over” on the right.}
+\ReadAloud{The Mouse says he’ll repay the Lion if the Lion spares him. A’s edge drops the condition in that plea. On the right, B says the Mouse ran over the Lion. The text is more precise. He ran over the Lion’s face.}
+\WhyItMatters{Both edges lose detail, although one loses the condition on an action and the other loses the exact point of contact.}
+\Observation{A plus sign marks supported meaning. B’s passive “caught by” has support in S4 even though the strict alternatives omit that wording.}
+\ClosingCue{Transition}{Alice shows how much meaning can survive a strict mismatch.}
+\end{Slide}
+
+\begin{Slide}{16}{Alice's question about books}{21}{4:58}{5:19}
+\KeyMessage{B preserved more of Alice’s thoughts even with zero strict matches.}
+\PointOut{Follow the green “thinks” edge in the lower panel from Alice to the long statement on the right. Compare it with her question in S1.}
+\ReadAloud{Alice wonders what use a book has without pictures or conversations. B captures the point of her question in one statement. The reference divides the idea differently. Neither method earns a strict match on the claims question, yet B preserves three of the four target meanings. A~preserves~one.}
+\WhyItMatters{The comparison separates agreement with a prescribed record from the meaning a reader can recover from it.}
+\Observation{Claims coverage rises from \textbf{1/4} with A to \textbf{3/4} with B. Strict F1 is \textbf{0.000} for both. One record can preserve several targets.}
+\ClosingCue{Transition}{The action panel tests whether B also identifies the right person.}
+\end{Slide}
+
+\begin{Slide}{17}{Who read the book?}{18}{5:19}{5:37}
+\KeyMessage{B cites the right sentence and assigns reading to the wrong person.}
+\PointOut{Compare the two S1 arrows in the top panel. The plus sign supports “peeped into.” The cross flags “reading.” Then locate the question mark at S2.}
+\ReadAloud{Alice peeps into the book. Her sister is reading it. B cites the right sentence for both actions and attributes both to Alice. Below, I can’t tell whether B has turned Alice’s thoughts about making a daisy-chain into a decision.}
+\WhyItMatters{The reader can resolve the participant error from the text. The daisy-chain record leaves more than one interpretation open.}
+\Observation{The reading edge is unsupported. The daisy-chain judgment is unresolved and receives no full coverage credit.}
+\ClosingCue{Transition}{The table separates these judgments from the strict scores.}
+\end{Slide}
+
+\begin{Slide}{18}{Strict scores and prose coverage}{25}{5:37}{6:02}
+\KeyMessage{Two malformed responses made three Holmes answers unavailable.}
+\PointOut{Compare fable action F1 with Alice claims coverage. Then scan the Holmes rows for \textbf{3 NA} entries in the F1 column and one measured \textbf{0.000}.}
+\ReadAloud{A leads on fable actions, while B covers more of Alice’s claims. Seven of nine prose responses parsed. In Holmes, extra closing braces invalidated A’s shared extraction, costing us both answers. B’s action response failed too. Those three scores are unavailable. B’s claims answer parsed, but matched none of its targets.}
+\WhyItMatters{A’s single extraction saves calls, but one parsing failure can affect several questions. B’s questions run independently.}
+\Observation{\textbf{7 of 9} prose calls parsed. B’s Holmes claims answer had one partial and two unresolved records, with \textbf{0/5} full coverage.}
+\ClosingCue{Transition}{To interpret a zero, first ask what the score counts.}
+\end{Slide}
+
+\begin{Slide}{19}{What the scores measure}{22}{6:02}{6:24}
+\KeyMessage{Interval preservation measures only records the model produced.}
+\PointOut{Contrast strict agreement with full semantic coverage. In the gold box, stress the denominator behind \textbf{79/79} and the inclusion of irrelevant records.}
+\ReadAloud{Strict matching checks the relationship, evidence, time and attribution together. A valid phrase outside the accepted list can fail. Coverage counts meanings preserved in full. All seventy-nine records we could trace to explicitly timed sources kept their intervals. Even irrelevant records counted, while missing relationships never entered that calculation.}
+\WhyItMatters{Strict F1 and semantic coverage can differ on the same answer. The interval check asks a third question about the dates on returned records.}
+\Observation{Only records traceable to explicitly timed sources qualify. Even \textbf{79/79} leaves the number of omitted relationships open.}
+\ClosingCue{Transition}{Each measure supports a different conclusion about the two methods.}
+\end{Slide}
+
+\begin{Slide}{20}{What each method preserved}{21}{6:24}{6:45}
+\KeyMessage{A saves model calls, while B preserves more of Alice’s thoughts.}
+\PointOut{Pair A’s reusable graph with the fable result. Pair B’s stronger coverage of Alice’s thoughts with its extra calls and reading error.}
+\ReadAloud{I can reuse A’s graph across questions, and it preserved more fable actions. B took a fresh call each time and captured more of Alice’s thoughts. Six texts and one model can’t establish a general winner. I’d test longer, unseen stories with independent annotators, repeated runs and other systems.}
+\WhyItMatters{These comparisons describe specific cases. Reusing outputs across questions prevents treating the records as independent trials.}
+\Observation{One model, one seed and passage-specific filters limit generalization. Independent reviewers have yet to validate the references and judgments.}
+\ClosingCue{Transition}{Return to the vase to show why the reader’s question matters.}
+\end{Slide}
+
+\begin{Slide}{21}{Selected references}{11}{6:45}{6:56}
+\KeyMessage{The source of a claim determines which answer fits the question.}
+\PointOut{Keep the references on screen. GRaSP connects sources and attitudes. Heer and Shneiderman describe interactive inspection.}
+\ReadAloud{For Jun, the vase is in Hill Court. For the narrator, it’s in Elm Dock. Thank you. I’m happy to take questions.}
+\WhyItMatters{The two locations bring the comparison back to the opening problem. Both have textual support when the source is clear.}
+\Observation{The five titles link to the sources. TextRunner, OWL-Time and RelVis cover extraction, time and error analysis.}
+\ClosingCue{Close}{Pause for questions with about three minutes left.}
+\end{Slide}
+
+\end{document}

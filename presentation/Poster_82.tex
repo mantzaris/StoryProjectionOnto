@@ -1,0 +1,168 @@
+% ICAART 2027, paper 82. Compile with sh build_poster.sh.
+% The poster uses millimetres measured from the upper left of a single A0 page.
+% Figures are original vector PDFs. Crops select network panels, never redrawn data.
+\documentclass{article}
+\usepackage{fix-cm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{sourcesanspro}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm,noheadfoot]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdfdisplaydoctitle]{hyperref}
+\hypersetup{
+  pdftitle={Contextual Ontology Extraction and Inspection of Temporal Narrative Networks},
+  pdfauthor={Alexander V. Mantzaris},
+  pdfsubject={ICAART 2027, Paper 82, Online Poster Presentation},
+  pdfkeywords={narrative networks, temporal ontology, contextual extraction, attribution, evidence}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{0pt}
+\definecolor{Gold}{HTML}{EDB80D}
+\definecolor{Ink}{HTML}{000000}
+\definecolor{Body}{HTML}{1D2125}
+\definecolor{Muted}{HTML}{464A4D}
+\definecolor{Tint}{HTML}{F2F3F3}
+\definecolor{Track}{HTML}{D6D9DB}
+\definecolor{Hair}{HTML}{BBC0C3}
+\newcommand{\Size}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\Heavy}{\fontseries{eb}\selectfont}
+\newcommand{\Semi}{\fontseries{sb}\selectfont}
+\newcommand{\Lft}[4]{\node[anchor=base west,font=\Size{#3}{#3}] at (#1,#2) {#4};}
+\newcommand{\Rgt}[4]{\node[anchor=base east,font=\Size{#3}{#3}] at (#1,#2) {#4};}
+\newcommand{\Mid}[4]{\node[anchor=base,font=\Size{#3}{#3}] at (#1,#2) {#4};}
+\newcommand{\Para}[6]{%
+  \node[anchor=north west] at (#1,#2) {%
+    \parbox{#3mm}{\raggedright\Size{#4}{#5}\color{Body}%
+      \hyphenpenalty=10000\exhyphenpenalty=9000 #6\strut\par}};}
+\newcommand{\Rule}[5]{\draw[draw=#5,line width=#4mm] (#1,#2) -- (#3,#2);}
+\newcommand{\Section}[4]{%
+  \fill[Gold] (#1,{#2-12.4}) rectangle ++(16,15.3);
+  \Mid{#1+8}{#2-.9}{29}{\Heavy #3}
+  \Lft{#1+22}{#2}{43}{\bfseries #4}}
+\newcommand{\PaperRef}[2]{\href{#2}{\textbf{[#1]}}}
+\newcommand{\Banko}{https://www.ijcai.org/Proceedings/07/Papers/429.pdf}
+\newcommand{\TimeRec}{https://www.w3.org/TR/2017/REC-owl-time-20171019/}
+\newcommand{\Grasp}{https://aclanthology.org/W17-7803/}
+\newcommand{\Relvis}{https://aclanthology.org/W17-5402/}
+\newcommand{\Heer}{https://idl.uw.edu/papers/interactive-dynamics}
+\newcommand{\Contact}{\href{mailto:alexander.mantzaris@ucf.edu}{alexander.mantzaris@ucf.edu}}
+\newcommand{\EdgeArrow}{\ensuremath{\rightarrow}}
+\newcommand{\Art}[4]{%
+  % x and y of upper left corner, width in mm, vector panel name.
+  \node[anchor=north west] at (#1,#2)
+    {\includegraphics[width=#3mm]{poster_assets/panels/#4.pdf}};}
+\input{poster_assets/workflow.tex}
+\input{poster_assets/results.tex}
+
+\begin{document}
+\noindent
+\begin{tikzpicture}[x=1mm,y=-1mm,overlay,
+    every node/.style={inner sep=0pt,outer sep=0pt,text=Ink},
+    flow/.style={line width=.79mm,draw=Ink,-{Stealth[length=3.6mm,width=3.5mm]}}]
+
+% Header. Only transparent padding around the original school mark is trimmed.
+\fill[Ink] (0,0) rectangle (841,149);
+\Lft{27}{18}{31}{\color{Gold}\Heavy ICAART 2027}
+\Lft{105}{18}{27}{\color{white}\Semi 19th International Conference on Agents and Artificial Intelligence}
+\Rgt{814}{18}{27}{\color{white}\Semi Online Poster Presentation\qquad \color{Gold}\Heavy PAPER 82}
+\Rule{27}{24.5}{814}{.42}{white!38!black}
+\Lft{25.6}{53.1}{96}{\color{white}\bfseries Contextual Ontology Extraction and}
+\Lft{25.6}{85}{96}{\color{white}\bfseries Inspection of \color{Gold}Temporal Narrative Networks}
+\Lft{27}{107}{45}{\color{white}\bfseries Alexander V. Mantzaris}
+\Lft{211}{106.2}{29}{\color{white}\Contact}
+\Lft{27}{122.5}{31}{\color{white}Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences}
+\Lft{27}{135.4}{31}{\color{white}\Semi University of Central Florida\quad \textnormal{\color{white}Orlando, Florida, USA}}
+\node[anchor=east] at (814,116) {%
+  \includegraphics[width=222mm,trim=46bp 34bp 205bp 33bp,clip]{poster_assets/sdmssDark.png}};
+
+% Opening question and answer.
+\fill[Gold] (0,149) rectangle (841,204);
+\Lft{27}{172.8}{46}{\Heavy When should the model}
+\Lft{27}{190.1}{46}{\Heavy see the question?}
+\draw[Ink,line width=.65mm] (233,158) -- (233,195);
+\node[anchor=west] at (248,176.5) {%
+  \parbox{566mm}{\raggedright\Size{32}{37}\hyphenpenalty=10000
+  Fixed selection matched \textbf{every possession and dated location target} in three synthetic stories, with no extras. Giving the model the question raised coverage of Alice’s claims \textbf{from 1/4 to 3/4}, while strict F1 stayed at zero.\par}};
+
+% Upper row. The two columns read from the workflow to its worked example.
+\Section{27}{229}{01}{Two ways to extract a network}
+\Para{27}{240}{381}{29}{34}{%
+  TextRunner indexes relationships for later queries \PaperRef{1}{\Banko}. We test whether giving the model the question up front changes its answers. Readers can trace each network edge back to the sentence the model cites.}
+\Workflow
+\Lft{27}{438}{36}{\bfseries What each edge records}
+\Rgt{408}{437}{32}{$f=\langle s,r,o,E,t_0,t_1,h,a\rangle$}
+\Para{27}{446}{381}{28}{33}{%
+  A story’s entities and relationships form a local ontology. The subject, relation and object define an edge. $E$ cites the evidence, $[t_0,t_1)$ gives the interval, and $h$ and $a$ identify a source and attitude. OWL-Time and GRaSP inform these choices \PaperRef{2}{\TimeRec}\,\PaperRef{3}{\Grasp}.}
+\Para{27}{487}{381}{26.5}{30.5}{%
+  \textbf{All 79 returned records} with identifiable, explicitly timed sources kept their full intervals. This check includes irrelevant records and cannot detect omissions.}
+\Rule{27}{516}{408}{.45}{Hair}
+\Lft{27}{536}{36}{\bfseries Six texts and 21 model calls}
+\Para{27}{546}{381}{28.5}{33.5}{%
+  \textbf{Harbor, Orchard and Museum} each have 14 sentences and three questions about possession, location and belief. We asked two questions about actions and claims in \emph{Alice}, \emph{The Lion and the Mouse} and \emph{The Red-Headed League} (Holmes).}
+\Para{27}{591}{381}{28.5}{33.5}{%
+  \textbf{Qwen3-8B-AWQ} ran once per request with thinking disabled. A used one call per text and B one per question. Codex prepared reference answers and accepted wordings before generation, then assessed meaning against the source using a predefined rubric.}
+
+\Section{433}{229}{02}{The Orchard network}
+\Para{433}{240}{381}{29}{34}{%
+  \textbf{Where is the Ivory Vase?} Jun believes it is in \textbf{Hill Court} (dashed edge, S11). The narrator places it in \textbf{Elm Dock} (solid edge, S12). Jun’s name qualifies the belief without adding another edge.}
+% Figure 1, both networks. Source excerpts and paper legend are replaced by
+% the surrounding explanation. Every displayed node, edge and evidence ID remains.
+\Art{433}{281}{381}{orchard}
+\Para{433}{614}{381}{25.5}{29.5}{%
+  \textbf{Who owns or carries what?} A selects 5 of 14 records. Jun’s link to the Copper Book keeps its full interval $[9,17)$, including day 9 and excluding day 17. S numbers identify sentences, and “loc” means location.}
+
+% Table 1 and evaluation protocol.
+\fill[Tint] (0,651) rectangle (841,790);
+\Section{27}{674}{03}{Strict F1 in Orchard}
+\OrchardResults
+\Para{27}{741}{381}{27}{30.9}{%
+  B returned extras on every synthetic question. Its five Orchard location predictions matched three of four targets. Filtering raised precision from \textbf{0.600 to 1.000}, but recall stayed at \textbf{0.750}. Filters dropped needed locations on all three belief questions. A matched beliefs only in Orchard.}
+
+\Section{433}{674}{04}{What counts as a match?}
+\Para{433}{682}{381}{26.5}{31}{%
+  \textbf{Strict agreement} requires accepted wording, evidence, time and attribution. We count $k$ one-to-one matches for $n$ predictions and $m$ targets.}
+\Mid{623.5}{723.5}{30}{$\displaystyle \mathrm{Precision}=\frac{k}{n}\qquad
+  \mathrm{Recall}=\frac{k}{m}\qquad F_1=\frac{2k}{n+m}$}
+\Para{433}{738}{381}{27}{31}{%
+  \textbf{Semantic coverage} counts distinct meanings preserved in full. One record can cover several targets. RelVis and linked views guide error inspection \PaperRef{4}{\Relvis}\,\PaperRef{5}{\Heer}.
+  Labels distinguish supported ($+$), partial ($\sim$), unsupported ($\times$) and unresolved (?) records. Figures show selected edges. Scores include all predictions.}
+
+% Figures 2 and 3. Keep original arrows, endpoints, citations and status symbols.
+\Section{27}{813}{05}{A retains more fable actions}
+\ProseMeasures{27}{0.625}{0.308}{6/8}{4/8}{actions}
+\Art{38}{846}{359}{fable_actions}
+\Para{27}{1050}{381}{26.5}{30.5}{%
+  \textbf{The Lion and the Mouse.} Both methods capture the Mouse freeing the Lion. Only A retains the earlier capture and release of the Mouse. A’s \emph{spare} edge loses the “if” in the Mouse’s plea and preserves only part of its meaning.}
+
+\Section{433}{813}{06}{B captures more of Alice’s thoughts}
+\ProseMeasures{433}{0.000}{0.000}{1/4}{3/4}{claims}
+% Separate the two networks at the text-only explanation between them.
+\Art{451}{845.5}{345}{alice_actions}
+\Art{451}{927}{345}{alice_claims}
+\Para{433}{1050}{381}{26.5}{30.5}{%
+  \textbf{Alice’s Adventures in Wonderland.} B expresses Alice’s doubts about books in one statement. The reference splits that thought. B also says Alice reads, but she only peeps into the book her sister reads. The daisy-chain edge may turn deliberation into a decision.}
+
+% Interpretation, missing responses and limits. Keep these distinct from F1=0.
+\fill[Ink] (0,1088) rectangle (841,1140);
+\newcommand{\EndNote}[3]{%
+  \Lft{#1}{1102}{30}{\bfseries\color{Gold}#2}
+  \node[anchor=north west] at (#1,1107)
+    {\parbox{249mm}{\raggedright\Size{24.3}{28}\color{white}#3\strut\par}};}
+\EndNote{27}{What each method preserves}{A’s graph can answer many questions. Filters remove extras but cannot recover omissions. B can preserve a thought yet misidentify who acted.}
+\EndNote{296}{When a score is unavailable}{All 12 synthetic and 7 of 9 prose responses parsed. Invalid JSON blocked both Holmes answers for A and the action answer for B. None received a score.}
+\EndNote{565}{What remains open}{Six texts, one model and one seed limit generalization. No independent reviewers checked the references or judgments. Next, repeat the comparison on longer unseen texts.}
+
+% Short bibliographic entries link to the same primary sources as the paper.
+\Lft{27}{1152.5}{24}{\bfseries Selected references}
+\Rgt{814}{1152.5}{23}{\Semi ICAART 2027\quad Paper 82\qquad \Contact}
+\Lft{27}{1162}{20}{\PaperRef{1}{\Banko}\enspace Banko et al. (2007). Open Information Extraction from the Web. \emph{IJCAI}, 2670–2676.}
+\Lft{27}{1170.3}{20}{\PaperRef{2}{\TimeRec}\enspace Cox \& Little, eds. (2017). Time Ontology in OWL. \emph{W3C Recommendation}.}
+\Lft{27}{1178.6}{20}{\PaperRef{3}{\Grasp}\enspace Fokkens et al. (2017). GRaSP: Grounded Representation and Source Perspective. \emph{RANLP workshop}, 19–25.}
+\Lft{433}{1162}{20}{\PaperRef{4}{\Relvis}\enspace Schneider et al. (2017). Analysing Errors of Open Information Extraction Systems. \emph{ACL Anthology}, W17-5402.}
+\Lft{433}{1170.3}{20}{\PaperRef{5}{\Heer}\enspace Heer \& Shneiderman (2012). Interactive Dynamics for Visual Analysis. \emph{Commun. ACM} 55(4), 45–54.}
+\end{tikzpicture}%
+\par
+\end{document}

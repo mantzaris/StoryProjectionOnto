@@ -1,0 +1,330 @@
+\documentclass{beamer}
+\usetheme{PegasusUCF}
+\newcommand{\deptname}{1}
+
+\usepackage{booktabs,array,colortbl,etoolbox,type1cm}
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,uniquename=false,
+  uniquelist=false,dashed=false,sorting=none]{biblatex}
+\addbibresource{references.bib}
+\DeclareDelimFormat{nameyeardelim}{\addcomma\space}
+\input{layout}
+\input{tables/compact}
+\input{tables/prose}
+
+\title[Temporal narrative networks]{Contextual Ontology Extraction and\texorpdfstring{\\}{ }Inspection of Temporal Narrative Networks}
+\author{Alexander V. Mantzaris}
+\institute{Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences\\University of Central Florida}
+\date{ICAART 2027, Paper 82}
+\hypersetup{pdftitle={Contextual Ontology Extraction and Inspection of Temporal Narrative Networks},
+  pdfauthor={Alexander V. Mantzaris},pdfsubject={ICAART 2027, Paper 82, online oral presentation},
+  pdfkeywords={narrative networks, temporal ontology, extraction, attribution},pdfdisplaydoctitle=true}
+\newcommand{\introOne}{Characters can disagree with narrators about where objects are.}
+\newcommand{\introTwo}{I compare two ways to extract relationships for readers' questions.}
+
+\begin{document}
+
+% 01
+\begin{frame}[t]
+  \titlepage
+  \coverdetails
+\end{frame}
+
+\section{The reader's question}
+% 02
+\begin{frame}{Where is the Ivory Vase?}
+  \begin{exampleblock}{Orchard, an invented story}
+    \begin{description}[S12]
+      \item[S11] \thought{Jun believes that Ivory Vase is in Hill Court.}
+      \item[S12] \thought{In reality, Ivory Vase is in Elm Dock.}
+    \end{description}
+  \end{exampleblock}
+  \spacebetween
+  \thought{Where does Jun think the vase is located?}
+  \spacebetween
+  \thought{The narrator gives a different answer about the same vase.}
+\end{frame}
+
+% 03
+\begin{frame}{When does a relationship hold?}
+  \thought{Suppose Nara carries a map from day two until day five.}
+  \spacebetween
+  \begin{center}
+    \renewcommand{\arraystretch}{1.32}
+    \talktable{5}{lcccc}{%
+      \headrow \textbf{Interval} & \textbf{Day 2} & \textbf{Day 3} & \textbf{Day 4} & \textbf{Day 5}\\
+      Source $[2,5)$ & \cellcolor{ucfGoldQuarter}yes & \cellcolor{ucfGoldQuarter}yes & \cellcolor{ucfGoldQuarter}yes & --\\
+      Query $[3,4)$ & -- & \cellcolor{ucfGoldHalf}yes & -- & --\\
+      \bottomrule
+    }
+  \end{center}
+  \thought{A question about day three selects the overlapping record.}
+  \spacebetween
+  \thought{The record still includes day two and excludes day five.}
+\end{frame}
+
+% 04
+\begin{frame}{What earlier systems capture}
+  \thought{\textbf{TextRunner} indexes extracted relationships for readers to query later \sourcecite{banko2007}.}
+  \spacebetween
+  \thought{\textbf{OWL-Time} represents time intervals and the ordering between them \sourcecite{time2017}.}
+  \spacebetween
+  \thought{\textbf{GRaSP} links statements to their sources and records each source's attitude \sourcecite{fokkens2017}.}
+  \spacebetween
+  \thought{\textbf{RelVis} lets analysts compare extractions and annotate errors \sourcecite{schneider2017}.}
+\end{frame}
+
+% 05
+\begin{frame}{Does question timing matter?}
+  \thought{Does the question change which facts the model extracts?}
+  \spacebetween
+  \thought{Can filters remove extra facts without losing relevant ones?}
+  \spacebetween
+  \begin{exampleblock}{Inspecting an answer}
+    \thought{Linked views let readers trace each relationship to its source text.}
+    \smallskip
+    {\small \parencite{heer2012}\par}
+  \end{exampleblock}
+\end{frame}
+
+\section{Methods}
+% 06
+\begin{frame}{An edge with eight fields}
+  \begin{center}
+    {\Large $f=\langle s,r,o,E,t_0,t_1,h,a\rangle$}\par
+    \vspace{.8em}
+    \small\renewcommand{\arraystretch}{1.24}
+    \talktable{3}{lll}{%
+      \headrow \textbf{Fields} & \textbf{Meaning} & \textbf{Orchard example}\\
+      $s,r,o$ & Subject, relation, object & Ivory Vase, located in, Hill Court\\
+      $E$ & Evidence identifiers & S11\\
+      $t_0,t_1$ & Start and end & \texttt{null}, \texttt{null}\\
+      $h,a$ & Holder and attitude & Jun, believes\\
+      \bottomrule
+    }
+  \end{center}
+  \thought{The first three fields define a directed network edge.}
+  \smallskip
+  \thought{The holder and attitude tell us whose belief it represents.}
+  \smallskip
+  \thought{A null time bound means the source leaves it unspecified.}
+\end{frame}
+
+% 07
+\begin{frame}{A selects from a fixed graph}
+  \thought{A first extracts a graph without seeing the questions.}
+  \spacebetween
+  \begin{exampleblock}{Fixed selection rules}
+    \thought{A selects narrated ownership and carrying for possession questions.}
+    \smallskip
+    \thought{For dated locations, A also checks whether the intervals overlap.}
+  \end{exampleblock}
+  \spacebetween
+  \thought{A filter cannot recover relationships the model omitted.}
+\end{frame}
+
+% 08
+\begin{frame}{B uses contextual extraction}
+  \thought{B reads the same full text with one question at a time.}
+  \smallskip
+  \thought{B generates each answer without consulting A's graph.}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.28}
+    \talktable{3}{llr}{%
+      \headrow \textbf{Method} & \textbf{Input} & \textbf{Calls for $q$ questions}\\
+      A & Text alone, then selection & 1\\
+      B & Text and question together & $q$\\
+      B+f & Saved B answers & 0 additional\\
+      \bottomrule
+    }
+  \end{center}
+  \thought{B+f applies A's unchanged filters to B's saved answers.}
+  \smallskip
+  \thought{This CPU analysis adds no model calls or semantic judgments.}
+\end{frame}
+
+% 09
+\begin{frame}{Six texts and 21 model calls}
+  \thought{Qwen3-8B-AWQ ran once per request with thinking disabled.}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.16}
+    \small
+    \talktable{4}{llrr}{%
+      \headrow \textbf{Material} & \textbf{Texts} & \textbf{Queries per text} & \textbf{Calls}\\
+      Synthetic & Harbor, Orchard, Museum & 3 & 12\\
+      Published & Alice, Fable, Holmes & 2 & 9\\
+      \bottomrule
+    }
+  \end{center}
+  \thought{Codex prepared the reference answers before the model ran.}
+  \smallskip
+  \thought{Codex then assessed meaning using criteria set in advance.}
+  \smallskip
+  \thought{Neither step had independent review by human annotators.}
+\end{frame}
+
+
+\section{Synthetic stories}
+% 10
+\begin{frame}{Orchard's five selected records}
+  \orchard{%
+    \heading{Before the question}
+    \thought{The upper graph shows 14 relationships among ten nodes.}
+    \heading{Who owns or carries what?}
+    \thought{A selects five records that connect six nodes.}
+    \thought{Both carrying records keep their original time intervals.}
+    {\small\textbf{S3} \ $[9,17)$\qquad \textbf{S4} \ $[10,16)$\par}}
+\end{frame}
+
+% 11
+\begin{frame}{Whose belief is it?}
+  \orchard{%
+    \heading{S11\quad Hill Court}
+    \thought{The dashed arrow to Hill Court records Jun's belief.}
+    \thought{Jun's name identifies the believer without adding another edge.}
+    \heading{S12\quad Elm Dock}
+    \thought{The narrator places the vase here, leaving both attribution fields null.}}
+\end{frame}
+
+% 12
+\begin{frame}{Fixed selection on three stories}
+  \widecontent{%
+    \centering
+    {\tableface{10}{11.4}
+    \let\Result\showA
+    \talktable{6}{llrrrr}{%
+      \headrow \textbf{Story} & \textbf{Question} & \textbf{Predictions} $n_A$ & \textbf{Precision} & \textbf{Recall} & $\mathbf{F1_A}$\\
+      \SyntheticRows
+      \bottomrule
+    }\par}
+    \vspace{.46em}
+    {\small $P=k/n\qquad R=k/m\qquad F_1=2k/(n+m)$\par
+      $n$ = all predictions,\quad $m$ = targets,\quad $k$ = one-to-one strict matches\par}}
+  \vspace{.48em}
+  \small
+  \thought{A matched every possession and dated location target without extras.}
+  \smallskip
+  \thought{Only Orchard yielded matches for A on the belief question.}
+\end{frame}
+
+% 13
+\begin{frame}{What filtering changes for B}
+  \widecontent{%
+    \centering
+    {\tableface{9.8}{11.45}
+    \let\Result\showB
+    \talktable{8}{llrrrrrr}{%
+      \headrow \textbf{Story} & \textbf{Question} & $n_B$ & $P_B$ & $R_B$ & $F1_B$ & $F1_{B+f}$ & $F1_A$\\
+      \SyntheticRows
+      \bottomrule
+    }\par}
+    \vspace{.35em}
+    {\small $n$ = all predictions,\quad $P$ = precision,\quad $R$ = recall\par}}
+  \vspace{.56em}
+  \small
+  \thought{B returned irrelevant records for every synthetic question.}
+  \smallskip
+  \thought{Filtering improved Orchard location precision but left recall at 0.750.}
+  \smallskip
+  \thought{B+f lost key locations and missed every belief/reality target.}
+\end{frame}
+
+\section{Published prose}
+% 14
+\begin{frame}{The Lion and the Mouse}
+  \fable{%
+    \thought{Both methods capture the Mouse's rescue of the Lion.}
+    \thought{B omits the Lion catching and releasing the Mouse.}
+    \thought{A covers \textbf{six of eight} action targets, while B covers \textbf{four}.}
+    \par\small\textbf{Strict F1}\\[2pt]A\enspace 0.625\hfill B\enspace 0.308\par}
+\end{frame}
+
+% 15
+\begin{frame}{What does \emph{spare} leave out?}
+  \fable{%
+    \thought{The Mouse offers repayment \emph{if} the Lion spares him.}
+    \thought{A's \emph{spare} edge drops the condition from this plea.}
+    \thought{B misses the detail that the Mouse ran over the Lion's face.}}
+\end{frame}
+
+% 16
+\begin{frame}{Alice's question about books}
+  \alicefig{%
+    \thought{B captures Alice's doubts about books without pictures or conversations.}
+    \thought{B covers \textbf{three of four} claim targets, versus \textbf{one} for A.}
+    \thought{Both methods score zero on strict F1 for claims.}}
+\end{frame}
+
+% 17
+\begin{frame}{Who read the book?}
+  \alicefig{%
+    \thought{Alice peeps into the book \textbf{her sister} is reading.}
+    \thought{B assigns both actions to Alice despite citing the right sentence.}
+    \thought{The daisy-chain record may turn deliberation into a decision.}}
+\end{frame}
+
+% 18
+\begin{frame}{Strict scores and prose coverage}
+  \widecontent{%
+    \centering
+    {\tableface{9.2}{10.4}
+    \talktable{9}{llcrrrrrr}{%
+      \headrow \textbf{Passage} & \textbf{Question} & \textbf{Method} & $n$ & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{S/P/X/U} & \textbf{Coverage}\\
+      \ProseRows
+      \bottomrule
+    }\par}
+    \vspace{.32em}
+    {\fontsize{9}{10.8}\selectfont
+    Codex labels\quad S/P/X/U = supported, partial, unsupported, unresolved\par
+    $n$ = all predictions\qquad NA = parse failure\qquad Coverage = full meanings retained\par}}
+  \vspace{.42em}
+  \small
+  \thought{Seven of nine prose responses parsed as valid JSON.}
+  \thought{One malformed extraction blocked both of A's Holmes answers.}
+\end{frame}
+
+\section{Interpretation}
+% 19
+\begin{frame}{What the scores measure}
+  \heading{Strict agreement}
+  \thought{Strict matching checks allowed wording, evidence, time bounds and attribution.}
+  \spacebetween
+  \heading{Semantic coverage}
+  \thought{Coverage counts each target whose meaning survives in full.}
+  \spacebetween
+  \begin{exampleblock}{Explicit intervals in the synthetic stories}
+    \thought{All 79 records with identifiable timed sources kept their full intervals.}
+    \smallskip
+    \thought{This check includes irrelevant records but cannot detect omissions.}
+  \end{exampleblock}
+\end{frame}
+
+% 20
+\begin{frame}{What each method preserved}
+  \thought{A retained more fable actions with one reusable extraction.}
+  \spacebetween
+  \thought{B preserved more thoughts but confused Alice with her sister.}
+  \spacebetween
+  \thought{Six short texts, one model and one seed limit generalization.}
+  \spacebetween
+  \begin{exampleblock}{Next tests}
+    \thought{Future tests need independent annotations and repeated system comparisons on longer, unseen texts.}
+  \end{exampleblock}
+\end{frame}
+
+% 21
+\begin{frame}{Selected references}
+  \begingroup\fontsize{9.7}{11.5}\selectfont
+    \reading{banko2007}{IJCAI}
+    \reading{time2017}{W3C Recommendation}
+    \reading{fokkens2017}{RANLP workshop, W17-7803}
+    \reading{schneider2017}{ACL Anthology, W17-5402}
+    \reading{heer2012}{Communications of the ACM}
+  \endgroup
+  \medskip
+  \small
+  \thought{Earlier work connects statements to their sources and perspectives.}
+  \smallskip
+  \thought{In Orchard, that distinction separates Hill Court from Elm Dock.}
+\end{frame}
+
+\end{document}

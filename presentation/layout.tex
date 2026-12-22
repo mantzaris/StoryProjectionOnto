@@ -1,0 +1,78 @@
+% Local adjustments to the original light PegasusUCF theme. The .sty is pristine.
+% Keep its two title boxes, section footer, logos and fonts. Only move or fit them.
+\AtBeginSection[]{} % No extra contents frames between the 21 numbered slides.
+\newcommand{\fitpatch}[3]{%
+  \expandafter\patchcmd\csname beamer@@tmpl@#1\endcsname{#2}{#3}{}{%
+    \PackageError{talk}{Cannot adjust PegasusUCF #1}{Use the included theme.}}}
+\fitpatch{title page}{{10cm}(1cm,1.5cm)}{{10.8cm}(1cm,0.58cm)}
+\fitpatch{title page}{\Large \inserttitle}{\fontsize{13.2}{15.7}\selectfont\inserttitle}
+\fitpatch{title page}{\vspace{.9cm}}{\vspace{1.32cm}}
+\fitpatch{title page}{{6cm}(1cm,7cm)}{{7.3cm}(1cm,7.46cm)}
+% Remove transparent padding only. The complete SDMSS lockup remains visible.
+\fitpatch{title page}{[scale=.6]{stylefiles/depts/sdmss}}%
+  {[trim=46bp 33bp 205bp 33bp,clip,width=7.3cm]{stylefiles/depts/sdmss}}
+\fitpatch{title page}{\addtocounter{framenumber}{-1}}{} % Cover counts as slide one.
+% The original widths add to 115 percent. Keep the original page-number center.
+\newcommand{\flushfootbox}[1]{\hbox{#1\unskip}}
+\fitpatch{footline}{\hbox}{\flushfootbox}
+\fitpatch{footline}{wd=.5\paperwidth}{wd=.35\paperwidth}
+\fitpatch{footline}{\insertframenumber}{\hspace{.15\paperwidth}\insertframenumber}
+\fitpatch{frametitle}{wd=.82\textwidth}{wd=.866\textwidth}
+\fitpatch{frametitle}{\Large\insertframetitle}{\Large\vphantom{Ag}\insertframetitle}
+\AtBeginDocument{\usebeamerfont{normal text}}
+\newcommand{\coverdetails}{%
+  \begin{textblock*}{3.7cm}(8.1cm,2.92cm)
+    \centering\fontfamily{pbk}\selectfont\large ICAART 2027\\[-1pt]\normalsize Paper 82
+  \end{textblock*}%
+  \begin{textblock*}{10.9cm}(1cm,4.15cm)
+    \raggedright\fontfamily{ppl}\selectfont\fontsize{9.2}{12}\selectfont
+    Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences\\
+    University of Central Florida
+  \end{textblock*}%
+  \begin{textblock*}{11.1cm}(1cm,5.64cm)
+    \raggedright\fontfamily{ppl}\selectfont\fontsize{10.6}{14.7}\selectfont
+    \introOne\par\introTwo
+  \end{textblock*}}
+\newcommand{\thought}[1]{\par\noindent #1\par}
+\newcommand{\spacebetween}{\vspace{.8em}}
+\newcommand{\sourcecite}[1]{{\small\parencite{#1}}}
+\newcommand{\heading}[1]{\par{\bfseries #1}\par\nobreak\vspace{.12em}}
+\newcommand{\widecontent}[1]{%
+  \par\noindent\makebox[\linewidth][c]{\begin{minipage}{.925\paperwidth}#1\end{minipage}}\par}
+% Measure with zero padding, then distribute the free width uniformly.
+% Contiguous header cells avoid the gaps that stretchable glue leaves behind.
+\newsavebox{\tabmeasure}
+\newcommand{\talktable}[3]{%
+  \begingroup
+  \setlength{\tabcolsep}{0pt}%
+  \sbox{\tabmeasure}{\begin{tabular}{#2}#3\end{tabular}}%
+  \setlength{\tabcolsep}{\dimexpr(\linewidth-\wd\tabmeasure-.05pt)/#1/2\relax}%
+  \begin{tabular}{#2}#3\end{tabular}%
+  \endgroup}
+\newcommand{\headrow}{\rowcolor{ucfGold}}
+\newcommand{\tableface}[2]{%
+  \fontfamily{ppl}\selectfont\fontsize{#1}{#2}\selectfont
+  \setlength{\tabcolsep}{2.5pt}\setlength{\aboverulesep}{1.25pt}%
+  \setlength{\belowrulesep}{1.25pt}\setlength{\lightrulewidth}{.28pt}}
+\newcommand{\showA}[7]{#1 & #2 & #3 & #4\\}
+\newcommand{\showB}[7]{#1 & #2 & #5 & #6 & #7 & #4\\}
+% Each pair reuses the same vector XObject and physical coordinates.
+% The supplied publication graphics include their own labels, keys and excerpts.
+\newcommand{\plate}[5]{%
+  \begin{textblock*}{#2}(0.42cm,#3)
+    \noindent\includegraphics[width=\linewidth]{figures/#1.pdf}%
+  \end{textblock*}%
+  \begin{textblock*}{\dimexpr 12.32cm-#4\relax}(#4,1.66cm)
+    \begin{minipage}[c][7.36cm][c]{\linewidth}
+    \raggedright\fontfamily{ppl}\selectfont\fontsize{10.3}{12.7}\selectfont
+    \setlength{\parskip}{.74em}%
+    #5%
+    \end{minipage}
+  \end{textblock*}}
+\newcommand{\orchard}[1]{\plate{orchard_network}{6.34cm}{1.57cm}{7.15cm}{#1}}
+\newcommand{\fable}[1]{\plate{fable}{8.18cm}{2.04cm}{9.00cm}{#1}}
+\newcommand{\alicefig}[1]{\plate{alice}{8.18cm}{1.69cm}{9.00cm}{#1}}
+\DeclareFieldFormat*{citetitle}{\href{\thefield{url}}{#1}}
+\newcommand{\reading}[2]{%
+  \par\hypertarget{cite.0@#1}{}{\bfseries\citeauthor{#1} (\citeyear{#1})}\hfill\textit{#2}\par
+  \citetitle{#1}\par\vspace{.43em}}
